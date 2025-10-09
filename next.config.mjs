@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	output: "export",
-	basePath: "/betterbahn_website",
+	// basePath: "/betterbahn_website",
 	images: {
 		unoptimized: true,
 	},

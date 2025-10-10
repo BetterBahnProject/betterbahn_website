@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
 	return (
 		<div className="flex min-h-screen flex-col">
@@ -51,6 +53,13 @@ export default function Home() {
 							</svg>
 							YouTube Video
 						</a>
+
+						<Link
+							href="/frequently-asked-questions"
+							className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg transition-colors duration-200"
+						>
+							❔ FAQ
+						</Link>
 					</div>
 				</div>
 			</div>

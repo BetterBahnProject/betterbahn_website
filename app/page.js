@@ -1,11 +1,11 @@
 export default function Home() {
 	return (
 		<div className="flex min-h-screen flex-col">
-			<div className="flex-1 flex items-center justify-center py-2">
-				<div className="bg-primary rounded-xl p-16 mx-4">
-					<h1 className="text-4xl font-bold text-white text-center mb-6">
+			<div className="flex-1 flex items-center justify-center">
+				<div className="bg-primary rounded-xl p-8 md:p-16 mx-4">
+					<h1 className="text-2xl md:text-3xl font-bold  text-white text-center mb-6">
 						{" "}
-						Hier entsteht die offizielle BetterBahn Website
+						Hier entsteht die BetterBahn Website
 					</h1>
 
 					<div className="text-white text-center mb-8">

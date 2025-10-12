@@ -1,4 +1,4 @@
-import Link from "next/link";
+import FAQ from "./components/faq";
 
 export default function Home() {
 	return (
@@ -53,13 +53,92 @@ export default function Home() {
 							</svg>
 							YouTube Video
 						</a>
-
-						<Link
-							href="/frequently-asked-questions"
-							className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg transition-colors duration-200"
-						>
-							❔ FAQ
-						</Link>
+					</div>
+					<div id="faq" className="mt-14 ">
+						<h2 className="text-center text-xl font-semibold mb-4">FAQ's</h2>
+						<div className="flex flex-col gap-4 max-w-3xl mx-auto">
+							<FAQ question="Was ist BetterBahn?">
+								<p>
+									BetterBahn ist ein Open-Source-Projekt, das darauf abzielt,
+									die Reiseerfahrung mit der Bahn zu verbessern. Der aktuelle
+									Fokus liegt auf dem Split-Ticketing. In Zukunft sollen aber
+									auch weitere Funktionen folgen.
+								</p>
+								<p>
+									Den Source Code findest du auf GitHub:{" "}
+									<a
+										className="text-blue-400 underline"
+										href="https://github.com/BetterBahnProject"
+									>
+										github.com/BetterBahnProject
+									</a>
+								</p>
+							</FAQ>
+							<FAQ question="Wie kann ich BetterBahn benutzen?">
+								<p>
+									BetterBahn gibt es aktuell nur als Next.js App. Das bedeutet,
+									dass du das Programm auf deinem Computer ausführen kannst und
+									du über den Link in der Konsole die Oberfläche in einem
+									Webbrowser öffnen kannst.
+								</p>
+								<p>
+									Wir stellen auf GitHub außerdem ein Docker Image bereit.
+									Beachte unbedingt die{" "}
+									<a
+										className="text-blue-400 underline"
+										href="#hinweise-für-self-hoster"
+									>
+										Hinweise für Self-Hoster
+									</a>
+									.
+								</p>
+							</FAQ>
+							<FAQ question="Gibt es eine Website, auf der ich BetterBahn benutzen kann?">
+								<p>
+									Es gibt aktuell keine offizielle Website, auf der man die
+									Split-Ticket Analyse benutzen kann. Die Gründe sind zum einen
+									die Blockierung von Cloud-IPs durch die Bahn API und
+									Rate-Limiting, und zum anderen rechtliche Bedenken.
+								</p>
+								<p>
+									Diese Website, betterbahn.de, ist neben der GitHub Seite die
+									einzige offizielle Website des BetterBahn Projekts.
+								</p>
+								<p>
+									Andere Websites oder Apps mit ähnlichen Namen sind nicht
+									offiziell bzw. nicht von dem BetterBahn Projekt verwaltet.
+								</p>
+							</FAQ>
+							<FAQ question="Hinweise für Self-Hoster">
+								<p>
+									Die Bahn benutzt Anti-Scrape Mechanismen der Akamai Cloud. Das
+									führt dazu, dass Anfragen an die Bahn API von IPs, die zu
+									Cloud Anbietern wie AWS, Hetzner etc. gehören, oft blockiert
+									werden.
+								</p>
+								<p>
+									Daher empfehlen wir ausdrücklich, BetterBahn auf dem lokalen
+									Gerät zuhause bzw. einem Homeserver zu betreiben, damit
+									Anfragen an die Bahn API von einer "residential IP" kommen.
+								</p>
+								<p>
+									Außerdem raten wir davon ab, eine BetterBahn-Instanz für viele
+									Menschen gleichzeitig zur Verfügung zu stellen, da die IP der
+									Instanz durch Rate-Limits oder evtl. durch einen vollständigen
+									Bann blockiert werden könnte.
+								</p>
+								<p>
+									Weitere Informationen zu diesem Thema findest du in diesem
+									Issue auf GitHub:{" "}
+									<a
+										className="text-blue-400 underline"
+										href="https://github.com/BetterBahnProject/betterbahn/issues/57"
+									>
+										github.com/BetterBahnProject/betterbahn/issues/57
+									</a>
+								</p>
+							</FAQ>
+						</div>
 					</div>
 				</div>
 			</div>

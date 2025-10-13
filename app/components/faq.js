@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 
-const FAQ = ({ question, children }) => {
+export const FAQ = ({ question, children }) => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
 		<div className="border border-white/50 rounded-xl">
 			<button
 				onClick={() => setIsOpen(!isOpen)}
-				className="w-full py-3 px-4 flex justify-between items-center text-left "
+				className="cursor-pointer w-full py-3 px-4 flex justify-between items-center text-left"
 			>
-				<span className="font-semibold ">{question}</span>
+				<span className="font-semibold">{question}</span>
 				<svg
-					className={`w-5 h-5 transition-transform duration-300 ${
+					className={`w-5 h-5 transition-transform ${
 						isOpen ? "rotate-180" : ""
 					}`}
 					fill="none"
@@ -27,8 +27,12 @@ const FAQ = ({ question, children }) => {
 				</svg>
 			</button>
 			<div
-				className={`overflow-hidden transition-all duration-300 ease-in-out ${
-					isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+				className={`transition-all overflow-hidden ${
+					/**
+					 * "calc-size(auto)" is unsupported by browsers as of writing,
+					 * but degrades gracefully (no animation).
+					 */
+					isOpen ? "h-[calc-size(auto)]" : "h-0"
 				}`}
 			>
 				<div className="px-4 pb-4 flex flex-col gap-3">{children}</div>
@@ -36,5 +40,3 @@ const FAQ = ({ question, children }) => {
 		</div>
 	);
 };
-
-export default FAQ;

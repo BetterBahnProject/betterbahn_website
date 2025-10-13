@@ -1,3 +1,5 @@
+import { BackToHomeLink } from "../components/BackToHomeLink";
+
 export const metadata = {
 	title: "Impressum - BetterBahn",
 	description: "Impressum und rechtliche Angaben für BetterBahn",
@@ -99,28 +101,7 @@ export default function Impressum() {
 					</section>
 				</div>
 
-				{/* Back to Home Link */}
-				<div className="mt-12 text-center">
-					<a
-						href="/"
-						className="inline-flex items-center bg-primary text-white py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors duration-200 font-medium"
-					>
-						<svg
-							className="w-5 h-5 mr-2"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								strokeWidth={2}
-								d="M10 19l-7-7m0 0l7-7m-7 7h18"
-							/>
-						</svg>
-						Zurück zur Startseite
-					</a>
-				</div>
+				<BackToHomeLink />
 			</div>
 		</div>
 	);

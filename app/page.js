@@ -33,7 +33,7 @@ export default function Home() {
 
 					{/* YouTube Link */}
 					<a
-						href="https://www.youtube.com/watch?v=SxKtI8f5QTU&t=125s"
+						href="https://www.youtube.com/watch?v=SxKtI8f5QTU&"
 						target="_blank"
 						rel="noopener noreferrer"
 						className="bg-red-600 text-white hover:bg-red-700"

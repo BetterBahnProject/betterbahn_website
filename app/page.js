@@ -44,10 +44,13 @@ export default function Home() {
 						YouTube Video
 					</a>
 				</div>
-				<h2 id="faq" className="mt-10 text-center text-xl font-semibold mb-4">
+				<h2
+					id="faq"
+					className="mt-10 text-center text-xl font-semibold mb-4 text-white"
+				>
 					FAQ's
 				</h2>
-				<div className="space-y-4">
+				<div className="space-y-4 text-white">
 					<FAQ question="Was ist BetterBahn?">
 						<p>
 							BetterBahn ist ein Open-Source-Projekt, das darauf abzielt, die
@@ -139,7 +142,7 @@ export default function Home() {
 				</div>
 			</div>
 
-			<footer className="py-6 px-4 text-center border-t border-gray-600 text-sm text-white flex gap-2 justify-center">
+			<footer className="py-6 px-4 text-center border-t border-gray-600 text-sm  flex gap-2 justify-center">
 				<Link href="/impressum" className="underline">
 					Impressum
 				</Link>

@@ -8,7 +8,7 @@ The aim of this website is to provide information such as links, articles, tutor
 
 ## Related Repositories
 
-- **[BetterBahn App](https://github.com/BetterBahnProject/betterbahn)** - The main BetterBahn application repository containing the actual service implementation.
+- **[BetterBahn App](https://github.com/BetterBahn/betterbahn)** - The main BetterBahn application repository containing the actual service implementation.
 
 ## Deployment
 
@@ -27,7 +27,7 @@ Make sure you have Node.js installed on your machine.
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/BetterBahnProject/betterbahn_website.git
+git clone https://github.com/BetterBahn/betterbahn_website.git
 cd betterbahn_website
 ```
 

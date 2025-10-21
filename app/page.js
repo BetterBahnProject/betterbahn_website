@@ -20,7 +20,7 @@ export default function Home() {
 				<div className="flex flex-col sm:flex-row gap-4 justify-center *:flex *:items-center *:justify-center *:transition-colors *:duration-200 *:rounded-lg *:px-6 *:py-3 *:gap-2">
 					{/* GitHub Link */}
 					<a
-						href="https://github.com/BetterBahnProject/betterbahn"
+						href="https://github.com/BetterBahn/betterbahn"
 						target="_blank"
 						rel="noopener noreferrer"
 						className="bg-white text-gray-900 hover:bg-gray-300"
@@ -62,9 +62,9 @@ export default function Home() {
 							Den Source Code findest du auf GitHub:{" "}
 							<a
 								className="text-blue-400 underline"
-								href="https://github.com/BetterBahnProject"
+								href="https://github.com/BetterBahn"
 							>
-								github.com/BetterBahnProject
+								github.com/BetterBahn
 							</a>
 						</p>
 					</FAQ>
@@ -119,9 +119,9 @@ export default function Home() {
 							auf GitHub:{" "}
 							<a
 								className="text-blue-400 underline wrap-anywhere"
-								href="https://github.com/BetterBahnProject/betterbahn/issues/57"
+								href="https://github.com/BetterBahn/betterbahn/issues/57"
 							>
-								github.com/BetterBahnProject/betterbahn/issues/57
+								github.com/BetterBahn/betterbahn/issues/57
 							</a>
 						</p>
 						<p>

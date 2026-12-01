@@ -8,7 +8,7 @@ export const metadata = {
 
 const Entry = ({ title, children }) => (
 	<section>
-		<h2 className="text-xl font-semibold text-foreground mb-4 border-b-2 border-primary pb-2">
+		<h2 className="text-xl font-semibold text-foreground mb-4 border-b-2 border-ink pb-2">
 			{title}
 		</h2>
 		<div className="text-foreground leading-relaxed space-y-3">{children}</div>
@@ -17,14 +17,13 @@ const Entry = ({ title, children }) => (
 
 export default function Datenschutz() {
 	return (
-		<div className="min-h-screen bg-background py-12 px-4">
-			<div className="max-w-4xl mx-auto">
+		<div className="min-h-screen bg-background py-16 px-5">
+			<div className="max-w-3xl mx-auto">
 				{/* Header */}
-				<div className="text-center mb-12">
-					<h1 className="text-2xl font-bold text-foreground mb-4">
+				<div className="mb-12">
+					<h1 className="text-4xl font-semibold text-foreground">
 						Datenschutzerklärung
 					</h1>
-					<div className="w-24 h-1 bg-primary mx-auto rounded"></div>
 				</div>
 
 				{/* Content */}
@@ -57,7 +56,7 @@ export default function Datenschutz() {
 							einer funktionsfähigen Website sowie unserer Inhalte und
 							Leistungen erforderlich ist.
 						</p>
-						<div className="bg-primary/10 rounded-lg p-4">
+						<div className="bg-paper-deep rounded-lg p-4">
 							<p className="font-medium text-foreground mb-2">
 								Wichtiger Hinweis:
 							</p>
@@ -249,7 +248,7 @@ export default function Datenschutz() {
 								1 lit. f DSGVO (berechtigtes Interesse) beruht.
 							</li>
 						</ul>
-						<div className="bg-primary/10 rounded-lg p-4 mt-4">
+						<div className="bg-paper-deep rounded-lg p-4 mt-4">
 							<p>
 								Sie haben zudem das Recht auf Beschwerde bei der zuständigen
 								Aufsichtsbehörde (Art. 77 DSGVO). Die für uns zuständige

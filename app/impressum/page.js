@@ -7,19 +7,18 @@ export const metadata = {
 
 export default function Impressum() {
 	return (
-		<div className="min-h-screen flex items-center bg-background py-12 px-4">
-			<div className="max-w-4xl mx-auto">
+		<div className="min-h-screen bg-background py-16 px-5">
+			<div className="max-w-3xl mx-auto">
 				{/* Header */}
-				<div className="text-center mb-12">
-					<h1 className="text-4xl font-bold text-foreground mb-4">Impressum</h1>
-					<div className="w-24 h-1 bg-primary mx-auto rounded"></div>
+				<div className="mb-12">
+					<h1 className="text-4xl font-semibold text-foreground">Impressum</h1>
 				</div>
 
 				{/* Content */}
 				<div className="space-y-8">
 					{/* Legal Information */}
 					<section>
-						<h2 className="text-2xl font-semibold text-foreground mb-4 border-b-2 border-primary pb-2">
+						<h2 className="text-2xl font-semibold text-foreground mb-4 border-b-2 border-ink pb-2">
 							Angaben gemäß § 5 TMG
 						</h2>
 						<div className="text-foreground leading-relaxed space-y-2">
@@ -36,7 +35,7 @@ export default function Impressum() {
 
 					{/* Contact Information */}
 					<section>
-						<h2 className="text-2xl font-semibold text-foreground mb-4 border-b-2 border-primary pb-2">
+						<h2 className="text-2xl font-semibold text-foreground mb-4 border-b-2 border-ink pb-2">
 							Kontakt
 						</h2>
 						<div className="text-foreground leading-relaxed space-y-3">
@@ -88,7 +87,7 @@ export default function Impressum() {
 					</section>
 
 					{/* Additional Info */}
-					<section className="bg-primary/10 rounded-lg p-6">
+					<section className="bg-paper-deep rounded-lg p-6">
 						<h3 className="text-lg font-semibold text-foreground mb-3">
 							Hinweis zu BetterBahn
 						</h3>

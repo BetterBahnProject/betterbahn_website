@@ -1,16 +1,16 @@
 import Link from "next/link";
 
 export const BackToHomeLink = () => (
-	<Link
-		href="/"
-		className="mt-12 mx-auto max-w-max flex gap-3 items-center bg-primary py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors text-white"
-	>
-		<svg className="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24">
-			<path
-				strokeLinecap="round"
-				strokeWidth={2}
-				d="M10 19l-7-7m0 0l7-7m-7 7h18"
-			/>
+	<Link href="/" className="btn btn-ghost mt-14">
+		<svg
+			viewBox="0 0 24 24"
+			aria-hidden="true"
+			className="size-5 fill-none stroke-current"
+			strokeWidth="2.5"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d="M10 19 L3 12 L10 5 M3 12 H21" />
 		</svg>
 		Zurück zur Startseite
 	</Link>

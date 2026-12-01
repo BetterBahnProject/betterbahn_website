@@ -1,28 +1,244 @@
 @import "tailwindcss";
 
-:root {
-	--background: #ffffff;
-	--foreground: #171717;
-	--primary: #313c38;
+/*
+ * E-Ink-Palette: mattes Displaygrau statt Weiß, E-Ink-Schwarz statt Schwarz,
+ * Signalgrün als einzige Farbe.
+ */
+@theme {
+	--color-paper: #ecece7;
+	--color-paper-deep: #dfdfd8;
+	--color-ink: #20201e;
+	--color-ink-soft: #5c5c57;
+	--color-ink-faint: #a9a9a2;
+	--color-signal: #445e55;
+	--color-signal-tint: #cfdfd2;
+	--color-signal-light: #93c6a4;
+
+	/* Aliase für Impressum und Datenschutz */
+	--color-background: #ecece7;
+	--color-foreground: #20201e;
+	--color-primary: #2a6e47;
 }
 
 @theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-primary: var(--primary);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+	--font-serif: var(--font-chillax), system-ui, sans-serif;
+	--font-sign: var(--font-chillax), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--background: #171717;
-		--foreground: #ededed;
+html {
+	background: var(--color-paper);
+	color: var(--color-ink);
+	scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
 	}
 }
 
 body {
-	background: var(--background);
-	color: var(--foreground);
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--font-serif);
+	font-size: 1.125rem;
+	line-height: 1.65;
+	text-rendering: optimizeLegibility;
+}
+
+/* Feines Display-Korn, wie bei einem matten E-Ink-Bildschirm */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	pointer-events: none;
+	opacity: 0.05;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+::selection {
+	background: var(--color-signal-tint);
+	color: var(--color-ink);
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-signal);
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+/* ---------- Bausteine ---------- */
+
+/* Links im Fließtext: Hervorhebung wie auf einem E-Reader – invertiert */
+.link {
+	text-decoration: underline;
+	text-decoration-color: var(--color-signal);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+	border-radius: 3px;
+}
+.link:hover {
+	background: var(--color-ink);
+	color: var(--color-paper);
+	text-decoration-color: transparent;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	border: 2.5px solid var(--color-ink);
+	border-radius: 10px;
+	padding: 0.8rem 1.25rem;
+	font-family: var(--font-sign);
+	font-size: 1.0625rem;
+	font-weight: 600;
+	line-height: 1;
+}
+.btn-primary {
+	background: var(--color-signal);
+	color: var(--color-paper);
+}
+.btn-primary:hover {
+	background: var(--color-ink);
+}
+.btn-ghost:hover {
+	background: var(--color-ink);
+	color: var(--color-paper);
+}
+
+/* Punktraster: Graustufen, wie E-Ink sie mit Punkten rastert */
+.dither {
+	background-image: radial-gradient(var(--color-ink) 0.9px, transparent 1.2px);
+	background-size: 4px 4px;
+}
+
+/* Gleis mit Schwellen als Trenner */
+.rail {
+	height: 9px;
+	background:
+		linear-gradient(var(--color-ink), var(--color-ink)) top / 100% 3px no-repeat,
+		repeating-linear-gradient(
+				to right,
+				var(--color-ink-soft) 0 10px,
+				transparent 10px 22px
+			)
+			bottom / 100% 6px no-repeat;
+}
+
+/* Gestrichelte Strecke: hier wird noch gebaut */
+.track-dashed {
+	background: repeating-linear-gradient(
+		to bottom,
+		var(--color-ink) 0 9px,
+		transparent 9px 16px
+	);
+}
+@media (min-width: 768px) {
+	.track-dashed {
+		background: repeating-linear-gradient(
+			to right,
+			var(--color-ink) 0 9px,
+			transparent 9px 16px
+		);
+	}
+}
+
+/* Kleingedrucktes */
+details > summary {
+	list-style: none;
+	cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+	display: none;
+}
+.summary-icon {
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+details[open] .summary-icon {
+	transform: rotate(45deg);
+}
+
+/*
+ * Aufklappen: Wo der Browser Höhen auf "auto" animieren kann, gleitet der
+ * Inhalt auf. Sonst wird er zumindest weich eingeblendet.
+ */
+@keyframes details-in {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+details[open] > .details-body {
+	animation: details-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@supports (interpolate-size: allow-keywords) {
+	details {
+		interpolate-size: allow-keywords;
+	}
+	details::details-content {
+		height: 0;
+		overflow: clip;
+		transition:
+			height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+			content-visibility 0.4s allow-discrete;
+	}
+	details[open]::details-content {
+		height: auto;
+	}
+}
+
+/* Ein- und Ausklappen ohne feste Höhe (Profi-Modus) */
+.fold {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.35s ease;
+}
+.fold[data-open="true"] {
+	grid-template-rows: 1fr;
+	opacity: 1;
+	transition:
+		grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.45s ease 0.1s;
+}
+.fold > * {
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* ---------- Zug-Einfahrt ---------- */
+/* Der Zug rollt ein und bremst sanft vor dem Prellbock ab. */
+@keyframes drive-in {
+	from {
+		transform: translateX(-960px);
+	}
+	to {
+		transform: translateX(0);
+	}
+}
+
+.train {
+	animation: drive-in 2.8s cubic-bezier(0.16, 0.8, 0.3, 1) 0.3s both;
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.train {
+		animation: none;
+	}
+	.summary-icon,
+	.fold,
+	.fold[data-open="true"],
+	details::details-content {
+		transition: none;
+	}
+	details[open] > .details-body {
+		animation: none;
+	}
 }

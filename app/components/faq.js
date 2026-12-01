@@ -1,42 +1,20 @@
-"use client";
-
-import { useState } from "react";
-
-export const FAQ = ({ question, children }) => {
-	const [isOpen, setIsOpen] = useState(false);
-
-	return (
-		<div className="border border-white/50 rounded-xl">
-			<button
-				onClick={() => setIsOpen(!isOpen)}
-				className="cursor-pointer w-full py-3 px-4 flex justify-between items-center text-left"
+// Native <details>: funktioniert ohne JavaScript und ist per Tastatur bedienbar.
+export const FAQ = ({ question, children }) => (
+	<details className="group border-b-2 border-ink">
+		<summary className="flex items-center justify-between gap-6 py-4 font-sign text-[1.1875rem] font-semibold leading-snug">
+			{question}
+			<svg
+				viewBox="0 0 24 24"
+				aria-hidden="true"
+				className="summary-icon size-5 shrink-0 fill-none stroke-ink"
+				strokeWidth="2.5"
+				strokeLinecap="round"
 			>
-				<span className="font-semibold">{question}</span>
-				<svg
-					className={`w-5 h-5 transition-transform ${
-						isOpen ? "rotate-180" : ""
-					}`}
-					fill="none"
-					strokeLinecap="round"
-					strokeLinejoin="round"
-					strokeWidth="2"
-					viewBox="0 0 24 24"
-					stroke="currentColor"
-				>
-					<path d="M19 9l-7 7-7-7"></path>
-				</svg>
-			</button>
-			<div
-				className={`transition-all overflow-hidden ${
-					/**
-					 * "calc-size(auto)" is unsupported by browsers as of writing,
-					 * but degrades gracefully (no animation).
-					 */
-					isOpen ? "h-[calc-size(auto)]" : "h-0"
-				}`}
-			>
-				<div className="px-4 pb-4 flex flex-col gap-3">{children}</div>
-			</div>
+				<path d="M12 4 V20 M4 12 H20" />
+			</svg>
+		</summary>
+		<div className="details-body space-y-3 pb-6 text-[1.0625rem] text-ink-soft">
+			{children}
 		</div>
-	);
-};
+	</details>
+);
